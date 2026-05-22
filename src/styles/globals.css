@@ -1,0 +1,138 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-void-950 text-white;
+    font-family: 'Inter', system-ui, sans-serif;
+  }
+
+  ::selection {
+    @apply bg-locus-500/30 text-locus-200;
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-void-900;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-void-700 rounded-full;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-void-600;
+  }
+}
+
+@layer components {
+  .glass-panel {
+    @apply bg-void-900/60 backdrop-blur-xl border border-void-800/50 rounded-2xl;
+  }
+
+  .glow-border {
+    @apply relative;
+  }
+
+  .glow-border::before {
+    content: '';
+    @apply absolute inset-0 rounded-2xl opacity-0 transition-opacity duration-300;
+    background: linear-gradient(135deg, rgba(34, 197, 94, 0.3), rgba(251, 191, 36, 0.2));
+    filter: blur(8px);
+    z-index: -1;
+  }
+
+  .glow-border:hover::before {
+    @apply opacity-100;
+  }
+
+  .text-gradient {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-locus-400 via-locus-300 to-gold-400;
+  }
+
+  .scan-line {
+    @apply relative overflow-hidden;
+  }
+
+  .scan-line::after {
+    content: '';
+    @apply absolute inset-0;
+    background: linear-gradient(
+      180deg,
+      transparent 0%,
+      rgba(34, 197, 94, 0.1) 50%,
+      transparent 100%
+    );
+    animation: scan 3s linear infinite;
+    background-size: 100% 200%;
+  }
+
+  .terminal-text {
+    @apply font-mono text-sm;
+  }
+
+  .status-dot {
+    @apply w-2 h-2 rounded-full;
+  }
+
+  .status-dot.active {
+    @apply bg-locus-400 animate-pulse;
+    box-shadow: 0 0 8px rgba(34, 197, 94, 0.6);
+  }
+
+  .status-dot.pending {
+    @apply bg-gold-400;
+  }
+
+  .status-dot.complete {
+    @apply bg-locus-500;
+  }
+
+  .btn-primary {
+    @apply px-6 py-3 bg-locus-600 hover:bg-locus-500 text-white font-medium rounded-xl 
+           transition-all duration-200 hover:shadow-lg hover:shadow-locus-500/25
+           active:scale-[0.98] disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .btn-secondary {
+    @apply px-6 py-3 bg-void-800 hover:bg-void-700 text-white font-medium rounded-xl 
+           border border-void-700 hover:border-void-600 transition-all duration-200
+           active:scale-[0.98];
+  }
+
+  .input-field {
+    @apply w-full px-4 py-3 bg-void-900 border border-void-700 rounded-xl 
+           text-white placeholder-void-500 focus:outline-none focus:border-locus-500 
+           focus:ring-2 focus:ring-locus-500/20 transition-all duration-200;
+  }
+
+  .workflow-step {
+    @apply flex items-center gap-4 p-4 rounded-xl transition-all duration-300;
+  }
+
+  .workflow-step.active {
+    @apply bg-locus-950/50 border border-locus-800/50;
+  }
+
+  .workflow-step.complete {
+    @apply bg-void-900/50 border border-void-800/30 opacity-60;
+  }
+
+  .workflow-step.pending {
+    @apply bg-void-900/30 border border-void-800/20 opacity-40;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}
