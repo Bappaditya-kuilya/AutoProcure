@@ -6,6 +6,8 @@
 [![LocusFounder](https://img.shields.io/badge/Track-LocusFounder-gold)](https://docs.paywithlocus.com/hackathon.md)
 [![License](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
+Live Demo: https://auto-procure-omega.vercel.app/
+
 ## One-Line Pitch
 
 **AutoProcure OS** is an autonomous procurement agent that converts purchase intent into vendor discovery, policy enforcement, Locus-powered payments, and auditable execution.
